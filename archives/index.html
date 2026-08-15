@@ -1,0 +1,751 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>归档 | Raina的博客</title><meta name="author" content="Raina"><meta name="copyright" content="Raina"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="个人博客，记录生活与技术">
+<meta property="og:type" content="website">
+<meta property="og:title" content="归档">
+<meta property="og:url" content="https://qingday.github.io/my-blog/archives/index.html">
+<meta property="og:site_name" content="Raina的博客">
+<meta property="og:description" content="个人博客，记录生活与技术">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://qingday.github.io/my-blog/images/avatar.jpg">
+<meta property="article:author" content="Raina">
+<meta property="article:tag" content="博客,个人,技术">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://qingday.github.io/my-blog/images/avatar.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/jerryc127/CDN/img/favicon.png"><link rel="canonical" href="https://qingday.github.io/my-blog/archives/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/my-blog/css/index.css?v=5.7.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/my-blog/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":50,"languages":{"author":"作者: Raina","link":"链接: ","source":"来源: Raina的博客","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '归档',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'archive'
+}</script><style>/* 全站字体改为宋体 */
+body, #site-title, #site-name, .card-widget, #recent-posts, #nav, #footer {
+  font-family: "SimSun", "STSong", "华文宋体", "宋体", serif !important;
+}
+
+/* 亮色模式全局样式 */
+:root {
+  --light-bg: rgba(255, 255, 255, 0.85);
+  --light-card: rgba(255, 255, 255, 0.75);
+  --blue-accent: #49B1F5;
+}
+
+/* 网站背景图片（蓝天海洋帆船） */
+body, #web_bg {
+  background-image: url('/my-blog/images/background.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+/* 首页标题颜色改成白色 */
+#site-title,
+#site-name {
+  color: #FFFFFF !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* 亮色卡片毛玻璃效果 */
+#aside-content .card-widget,
+#recent-posts > .recent-post-item,
+.layout > div:first-child:not(.recent-posts) {
+  background: var(--light-card) !important;
+  backdrop-filter: blur(15px);
+  border-radius: 12px;
+  border: 1px solid rgba(73, 177, 245, 0.15);
+}
+
+/* 半透明导航栏（改成淡蓝色） */
+#nav {
+  background: linear-gradient(135deg, rgba(73, 177, 245, 0.75), rgba(168, 216, 234, 0.65)) !important;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(73, 177, 245, 0.25);
+}
+
+/* 导航栏链接颜色 */
+#nav .site-page,
+#nav #toggle-menu {
+  color: #fff !important;
+}
+
+#nav .site-page:hover {
+  color: #E8927C !important;
+}
+
+/* 半透明页脚 */
+#footer {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(15px);
+  border-top: 1px solid rgba(73, 177, 245, 0.15);
+}
+
+/* 侧边栏卡片优化 */
+.card-widget {
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 文章卡片悬停效果 */
+#recent-posts > .recent-post-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(73, 177, 245, 0.25);
+  transition: all 0.3s ease;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--blue-accent);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6FC6FF;
+}
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css"><style>/* CD 播放器样式 - 简化版 */
+#cd-player-wrapper {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  z-index: 9999;
+  transition: all 0.3s ease;
+}
+
+/* 默认只显示小 CD */
+#cd-player-wrapper.minimized #cd-player {
+  display: none;
+}
+
+#cd-player-wrapper.minimized #cd-toggle-btn {
+  width: 60px;
+  height: 60px;
+  left: 0;
+}
+
+#cd-toggle-btn {
+  position: absolute;
+  left: -40px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+#cd-player-wrapper.minimized #cd-toggle-btn {
+  background: radial-gradient(circle at center, #333 20%, #666 20%, #666 25%, #999 25%, #999 30%, #ddd 30%);
+  animation: rotate-mini 10s linear infinite paused;
+}
+
+#cd-player-wrapper.minimized #cd-toggle-btn.playing {
+  animation-play-state: running;
+}
+
+#cd-toggle-btn::before {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle, #222, #444);
+  border-radius: 50%;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes rotate-mini {
+  from { transform: translateY(-50%) rotate(0deg); }
+  to { transform: translateY(-50%) rotate(360deg); }
+}
+
+#cd-toggle-btn:hover {
+  transform: translateY(-50%) scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+#cd-player {
+  width: 280px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  border: 2px solid rgba(232, 146, 124, 0.3);
+  margin-left: 70px;
+}
+
+/* CD 封面容器 */
+.cd-cover-container {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 15px;
+  position: relative;
+}
+
+/* CD 盘片效果 */
+.cd-disc {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #333 25%, #666 25%, #666 30%, #999 30%, #999 35%, #ddd 35%);
+  position: absolute;
+  animation: rotate 10s linear infinite paused;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+}
+
+.cd-disc.playing {
+  animation-play-state: running;
+}
+
+/* CD 中心孔 */
+.cd-disc::before {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, #222, #444);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+/* 封面图片 */
+.cd-cover {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  animation: rotate 10s linear infinite paused;
+}
+
+.cd-cover.playing {
+  animation-play-state: running;
+}
+
+@keyframes rotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* 歌曲信息 */
+.cd-info {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.cd-song-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.cd-artist {
+  font-size: 13px;
+  color: #666;
+}
+
+/* 进度条 */
+.cd-progress-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  margin-bottom: 15px;
+  position: relative;
+  cursor: pointer;
+}
+
+.cd-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #E8927C, #F4A582);
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* 时间显示 */
+.cd-time {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #999;
+  margin-bottom: 15px;
+}
+
+/* 控制按钮 */
+.cd-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.cd-control-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: rgba(232, 146, 124, 0.1);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #E8927C;
+  font-size: 16px;
+}
+
+.cd-control-btn:hover {
+  background: rgba(232, 146, 124, 0.2);
+  transform: scale(1.1);
+}
+
+.cd-control-btn.play {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #E8927C, #F4A582);
+  color: white;
+  font-size: 20px;
+  box-shadow: 0 4px 15px rgba(232, 146, 124, 0.3);
+}
+
+.cd-control-btn.play:hover {
+  box-shadow: 0 6px 20px rgba(232, 146, 124, 0.5);
+}
+
+/* 音量控制 */
+.cd-volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.cd-volume-icon {
+  color: #E8927C;
+  font-size: 14px;
+}
+
+.cd-volume-slider {
+  flex: 1;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  position: relative;
+  cursor: pointer;
+}
+
+.cd-volume-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #E8927C, #F4A582);
+  border-radius: 2px;
+  width: 70%;
+  transition: width 0.1s linear;
+}
+</style><meta name="generator" content="Hexo 8.1.2"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/my-blog/images/background.jpg);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/my-blog/images/avatar.jpg" onerror="this.onerror=null;this.src='/my-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/my-blog/archives/"><div class="headline">文章</div><div class="length-num">1</div></a><a href="/my-blog/tags/"><div class="headline">标签</div><div class="length-num">0</div></a><a href="/my-blog/categories/"><div class="headline">分类</div><div class="length-num">0</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/my-blog/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/my-blog/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/my-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/my-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/my-blog/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/my-blog/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-home-page" id="page-header" style="background-image: url(/my-blog/images/background.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/my-blog/"><span class="site-name">Raina的博客</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/my-blog/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/my-blog/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/my-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/my-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/my-blog/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/my-blog/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title">归档</h1></div></header><main class="layout" id="content-inner"><div id="archive"><div class="article-sort-title">全部文章 - 1</div><div class="article-sort"><div class="article-sort-item year">2026</div><div class="article-sort-item no-article-cover"><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="2026-08-15T06:24:52.676Z" title="发表于 2026-08-15 14:24:52">2026-08-15</time></div><a class="article-sort-item-title" href="/my-blog/2026/08/15/hello-world/" title="Hello World">Hello World</a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/my-blog/images/avatar.jpg" onerror="this.onerror=null;this.src='/my-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Raina</div><div class="author-info-description">人生是个副本 而我只是一只吗喽</div><div class="site-data"><a href="/my-blog/archives/"><div class="headline">文章</div><div class="length-num">1</div></a><a href="/my-blog/tags/"><div class="headline">标签</div><div class="length-num">0</div></a><a href="/my-blog/categories/"><div class="headline">分类</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/QINGDAY"><i class="fab fa-github"></i><span>GitHub</span></a><div class="card-info-social-icons"><a class="social-icon" href="mailto:your-email@example.com" target="_blank" title="邮箱"><i class="fas fa-envelope"></i></a><a class="social-icon" href="https://github.com/QINGDAY" target="_blank" title="GitHub"><i class="fab fa-github"></i></a><a class="social-icon" href="/my-blog/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss"></i></a></div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/my-blog/2026/08/15/hello-world/" title="Hello World">Hello World</a><time datetime="2026-08-15T06:24:52.676Z" title="发表于 2026-08-15 14:24:52">2026-08-15</time></div></div></div></div><div class="card-widget card-archives">
+    <div class="item-headline"><i class="fas fa-archive"></i><span>归档</span></div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/my-blog/archives/2026/08/">
+            <span class="card-archive-list-date">
+              八月 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">1</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-08-15T09:41:44.314Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By Raina</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/my-blog/js/utils.js?v=5.7.0"></script><script src="/my-blog/js/main.js?v=5.7.0"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><div class="js-pjax"></div><script>document.addEventListener('DOMContentLoaded', function() {
+  // 五月天歌曲列表
+  const playlist = [
+    {
+      name: '倔强',
+      artist: '五月天',
+      url: 'https://music.163.com/song/media/outer/url?id=186037.mp3',
+      cover: 'https://p1.music.126.net/Kyd_L6LGvN7IU6XoQ2XWFQ==/109951165050166241.jpg'
+    },
+    {
+      name: '温柔',
+      artist: '五月天',
+      url: 'https://music.163.com/song/media/outer/url?id=186116.mp3',
+      cover: 'https://p1.music.126.net/906wpJ_74CjXGMagnHbg5A==/109951165050163320.jpg'
+    },
+    {
+      name: '突然好想你',
+      artist: '五月天',
+      url: 'https://music.163.com/song/media/outer/url?id=185937.mp3',
+      cover: 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg'
+    },
+    {
+      name: '我不愿让你一个人',
+      artist: '五月天',
+      url: 'https://music.163.com/song/media/outer/url?id=185868.mp3',
+      cover: 'https://p1.music.126.net/DrRkf5njTjN-iWwvYAScqw==/109951163076195379.jpg'
+    },
+    {
+      name: '恋爱ing',
+      artist: '五月天',
+      url: 'https://music.163.com/song/media/outer/url?id=186244.mp3',
+      cover: 'https://p1.music.126.net/906wpJ_74CjXGMagnHbg5A==/109951165050163320.jpg'
+    }
+  ];
+
+  let currentIndex = 0;
+  let isPlaying = false;
+  let audio = new Audio();
+  audio.volume = 0.7;
+
+  // 创建播放器 HTML
+  const playerHTML = `
+    <div id="cd-player-wrapper" class="minimized">
+      <button id="cd-toggle-btn">♪</button>
+      <div id="cd-player">
+        <div class="cd-cover-container">
+          <div class="cd-disc" id="cd-disc"></div>
+          <img class="cd-cover" id="cd-cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="${playlist[0].cover}" alt="封面">
+        </div>
+        <div class="cd-info">
+          <div class="cd-song-name" id="cd-song-name">${playlist[0].name}</div>
+          <div class="cd-artist" id="cd-artist">${playlist[0].artist}</div>
+        </div>
+        <div class="cd-progress-bar" id="cd-progress-bar">
+          <div class="cd-progress" id="cd-progress"></div>
+        </div>
+        <div class="cd-time">
+          <span id="cd-current-time">0:00</span>
+          <span id="cd-duration">0:00</span>
+        </div>
+        <div class="cd-controls">
+          <button class="cd-control-btn" id="cd-prev">⏮</button>
+          <button class="cd-control-btn play" id="cd-play">▶</button>
+          <button class="cd-control-btn" id="cd-next">⏭</button>
+        </div>
+        <div class="cd-volume">
+          <span class="cd-volume-icon">🔊</span>
+          <div class="cd-volume-slider" id="cd-volume-slider">
+            <div class="cd-volume-progress" id="cd-volume-progress"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.body.insertAdjacentHTML('beforeend', playerHTML);
+
+  // 元素引用
+  const wrapper = document.getElementById('cd-player-wrapper');
+  const toggleBtn = document.getElementById('cd-toggle-btn');
+  const playBtn = document.getElementById('cd-play');
+  const prevBtn = document.getElementById('cd-prev');
+  const nextBtn = document.getElementById('cd-next');
+  const disc = document.getElementById('cd-disc');
+  const cover = document.getElementById('cd-cover');
+  const songName = document.getElementById('cd-song-name');
+  const artist = document.getElementById('cd-artist');
+  const progressBar = document.getElementById('cd-progress-bar');
+  const progress = document.getElementById('cd-progress');
+  const currentTimeEl = document.getElementById('cd-current-time');
+  const durationEl = document.getElementById('cd-duration');
+  const volumeSlider = document.getElementById('cd-volume-slider');
+  const volumeProgress = document.getElementById('cd-volume-progress');
+
+  // 加载歌曲
+  function loadSong(index) {
+    const song = playlist[index];
+    audio.src = song.url;
+    cover.src = song.cover;
+    songName.textContent = song.name;
+    artist.textContent = song.artist;
+  }
+
+  // 播放/暂停
+  function togglePlay() {
+    if (isPlaying) {
+      audio.pause();
+      playBtn.textContent = '▶';
+      disc.classList.remove('playing');
+      cover.classList.remove('playing');
+    } else {
+      audio.play();
+      playBtn.textContent = '⏸';
+      disc.classList.add('playing');
+      cover.classList.add('playing');
+    }
+    isPlaying = !isPlaying;
+  }
+
+  // 上一曲
+  function prevSong() {
+    currentIndex = (currentIndex - 1 + playlist.length) % playlist.length;
+    loadSong(currentIndex);
+    if (isPlaying) audio.play();
+  }
+
+  // 下一曲
+  function nextSong() {
+    currentIndex = (currentIndex + 1) % playlist.length;
+    loadSong(currentIndex);
+    if (isPlaying) audio.play();
+  }
+
+  // 更新进度
+  function updateProgress() {
+    const percent = (audio.currentTime / audio.duration) * 100;
+    progress.style.width = percent + '%';
+    currentTimeEl.textContent = formatTime(audio.currentTime);
+    durationEl.textContent = formatTime(audio.duration);
+  }
+
+  // 格式化时间
+  function formatTime(seconds) {
+    if (isNaN(seconds)) return '0:00';
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  }
+
+  // 事件监听
+  toggleBtn.addEventListener('click', () => {
+    wrapper.classList.toggle('minimized');
+  });
+
+  playBtn.addEventListener('click', togglePlay);
+  prevBtn.addEventListener('click', prevSong);
+  nextBtn.addEventListener('click', nextSong);
+
+  audio.addEventListener('timeupdate', updateProgress);
+  audio.addEventListener('ended', nextSong);
+
+  // 进度条拖动
+  progressBar.addEventListener('click', (e) => {
+    const rect = progressBar.getBoundingClientRect();
+    const percent = (e.clientX - rect.left) / rect.width;
+    audio.currentTime = percent * audio.duration;
+  });
+
+  // 音量控制
+  volumeSlider.addEventListener('click', (e) => {
+    const rect = volumeSlider.getBoundingClientRect();
+    const percent = (e.clientX - rect.left) / rect.width;
+    audio.volume = percent;
+    volumeProgress.style.width = (percent * 100) + '%';
+  });
+
+  // 加载第一首歌
+  loadSong(0);
+});
+</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
