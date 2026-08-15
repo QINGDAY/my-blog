@@ -1,0 +1,126 @@
+# Butterfly 主题配置
+
+# 导航菜单
+menu:
+  首页: / || fas fa-home
+  归档: /archives/ || fas fa-archive
+  标签: /tags/ || fas fa-tags
+  分类: /categories/ || fas fa-folder-open
+  友链: /link/ || fas fa-link
+  关于: /about/ || fas fa-heart
+
+# 头像
+avatar:
+  img: https://cdn.jsdelivr.net/gh/jerryc127/CDN/img/avatar.png
+  effect: false
+
+# 网站图标
+favicon: https://cdn.jsdelivr.net/gh/jerryc127/CDN/img/favicon.png
+
+# 代码高亮主题
+highlight_theme: light
+
+# 代码复制
+highlight_copy: true
+
+# 暗黑模式
+darkmode:
+  enable: true
+  button: true
+  autoChangeMode: 1
+
+# 阅读模式
+readmode: true
+
+# 侧边栏设置
+aside:
+  enable: true
+  hide: false
+  button: true
+  mobile: true
+  position: right
+
+# 网站背景
+background:
+
+# 页脚设置
+footer:
+  owner:
+    enable: true
+    since: 2026
+  custom_text:
+
+# 访客统计（可选）
+busuanzi:
+  site_uv: true
+  site_pv: true
+  page_pv: true
+
+# 评论系统（可选，需要配置）
+comments:
+  use:
+  text: true
+  lazyload: false
+  count: false
+  card_post_count: false
+
+# 搜索
+local_search:
+  enable: true
+  preload: false
+  top_n_per_article: 1
+  unescape: false
+
+# 数学公式
+mathjax:
+  enable: false
+
+# 图片懒加载
+lazyload:
+  enable: true
+
+# 图片灯箱
+fancybox: true
+
+# 字数统计
+wordcount:
+  enable: false
+
+# 顶部图
+index_img: https://cdn.jsdelivr.net/gh/jerryc127/CDN/img/default.png
+default_top_img: https://cdn.jsdelivr.net/gh/jerryc127/CDN/img/default.png
+
+# 社交链接
+social:
+
+# 版权声明
+post_copyright:
+  enable: true
+  decode: false
+  author_href:
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+# 打赏
+reward:
+  enable: false
+
+# 相关文章推荐
+related_post:
+  enable: true
+  limit: 6
+
+# 锚点
+anchor:
+  button:
+    enable: false
+
+# 图片描述
+photofigcaption: false
+
+# 复制时添加版权信息
+copy:
+  enable: true
+  copyright:
+    enable: true
+    limit_count: 50
